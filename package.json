@@ -1,6 +1,6 @@
 {
   "name": "@letskomplai/gated",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "repository": "https://github.com/letskomplai/gated",
   "description": "A functional feature flagging library for Node.js",
   "type": "module",
@@ -32,6 +32,8 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
+    "prisma:generate": "prisma generate",
+    "prepare": "npm run prisma:generate",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "test:run": "vitest run",
@@ -42,16 +44,16 @@
     "prepublishOnly": "npm run build && npm run test:run"
   },
   "dependencies": {
-    "@prisma/client": "^6.12.0",
+    "@prisma/client": "^7.10.1",
     "chalk": "^5.4.1",
     "commander": "^14.0.0",
-    "prisma": "^6.12.0",
     "table": "^6.9.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.1.2",
     "@types/node": "^24.1.0",
     "@vitest/ui": "^3.2.4",
+    "prisma": "^7.10.1",
     "tsup": "^8.5.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",

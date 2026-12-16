@@ -2,9 +2,11 @@
 
 datasource db {
     provider = "sqlite"
-    url      = "file:./dev.db"
 }
 
+// The PrismaAdapter type is imported from `@prisma/client`, which only exposes
+// `PrismaClient` when this generator is used. The newer `prisma-client`
+// generator writes to a custom output path and does not populate `@prisma/client`.
 generator client {
     provider = "prisma-client-js"
 }
